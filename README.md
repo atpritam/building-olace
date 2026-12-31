@@ -52,5 +52,6 @@ My thesis shows the same habit on a small scale. It is a voice assistant that fi
 
 - The app is live, so you can install it today.
 - The encryption core is public, with a [white paper and test vectors](https://github.com/Olace-app/transparency). The rest of the Olace code is private.
+- Write-ups with their numbers: [Flutter at 144 Hz on Linux](https://www.olace.app/journal/linux-144hz), [fewer needless tool calls on local models](https://www.olace.app/journal/tool-use) and [how a number is read aloud](https://www.olace.app/journal/reading-aloud). Also [how I build with agents](agents.md).
 
 Write to me: [pritam@olace.app](mailto:pritam@olace.app) · [LinkedIn](https://www.linkedin.com/in/atpritam)
