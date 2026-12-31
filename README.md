@@ -1,6 +1,6 @@
 # How I built Olace
 
-Olace is my own product, and I built it. **Olace lets you run AI models on your own computer and use them from any of your devices, end to end encrypted.** It is live on iPhone, Android, Windows, macOS, Linux and the web.
+**Olace lets you run AI models on your own computer and use them from any of your devices, end to end encrypted.** It is live on iPhone, Android, Windows, macOS, Linux and the web.
 
 Try it: [App Store](https://apps.apple.com/app/olace/id6785191916) · [Google Play](https://play.google.com/store/apps/details?id=app.olace) · [Web app](https://app.olace.app) · [olace.app](https://www.olace.app)
 
