@@ -25,18 +25,18 @@ flowchart LR
 
 ## The hard parts
 
-**Small models run out of memory.** The service on the home computer detects the hardware and tunes each model's context size. The backend then takes the model through tool use and research in several steps, so a model on a home computer can search the web and answer with sources.
+**The connection has to work without set-up.** You pair a phone with a QR code. On the same network the devices connect directly. Away from home they go through a relay that carries only encrypted messages (X25519, HKDF-SHA256, AES-256-GCM). The encryption code is public.
 
-**Tools without handing over the chat.** When a model on your own computer uses a tool, Olace coordinates the tool with placeholders in place of the conversation text. The model writes its search query on your computer.
+**Local models call tools they do not need.** I trained an 8 MB model that runs on the device and reads each message before the model answers. I set the pass rule before the final test. On 600 public chat messages and three local models, needless tool calls fell by 26 to 31%, and the right tool was chosen less than two points less often. [Write-up](https://www.olace.app/journal/tool-use)
 
-**The connection has to work without set-up.** You pair a phone with a QR code. On the same network the devices connect directly. Away from home they go through a relay that carries only encrypted messages (X25519, HKDF-SHA256, AES-256-GCM).
+**Flutter drew at 60 Hz on a 144 Hz Linux screen.** Flutter's Linux embedder gave the engine no timing signal from the screen. I wired Wayland's presentation feedback into the engine. The sixth version of the patch held 143 to 145 frames a second, and Olace's Linux packages ship with it. [Write-up](https://www.olace.app/journal/linux-144hz)
 
-**One codebase, six releases.** The same Flutter app passed App Store and Google Play review and ships on Windows, macOS, Linux and the web.
+**A voice has to know how to say 1990.** Rules list the ways a number, date or word can be read, and an 11.6 MB model I trained picks one. On 1,795 held-out examples the right reading of ambiguous text rose from 73.5% to 91.9%. [Write-up](https://www.olace.app/journal/reading-aloud)
 
 ## What I built
 
-- **Apps:** one Flutter codebase for all six platforms.
-- **Home service:** Go. It manages Ollama, LM Studio and llama.cpp.
+- **Apps:** one Flutter codebase for all six platforms, through App Store and Google Play review.
+- **Home service:** Go. It manages Ollama, LM Studio and llama.cpp and tunes each model to the computer's hardware.
 - **Backend:** Python, FastAPI, PostgreSQL and Redis. Streaming answers, LLM tool use, multi-step research, web search with sources, a Python sandbox, PDFs and slide decks.
 - **Olace Bridge:** one local address that speaks the OpenAI and Anthropic APIs, so other AI apps can use remote models on paired computers.
 - **Sync:** conversations follow you across devices, and only your devices can read them.
@@ -52,6 +52,6 @@ My thesis shows the same habit on a small scale. It is a voice assistant that fi
 
 - The app is live, so you can install it today.
 - The encryption core is public, with a [white paper and test vectors](https://github.com/Olace-app/transparency). The rest of the Olace code is private.
-- Write-ups with their numbers: [Flutter at 144 Hz on Linux](https://www.olace.app/journal/linux-144hz), [fewer needless tool calls on local models](https://www.olace.app/journal/tool-use) and [how a number is read aloud](https://www.olace.app/journal/reading-aloud). Also [how I build with agents](agents.md).
+- [How I build with agents](agents.md).
 
 Write to me: [pritam@olace.app](mailto:pritam@olace.app) · [LinkedIn](https://www.linkedin.com/in/atpritam)

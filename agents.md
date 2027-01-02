@@ -13,6 +13,7 @@ I built Olace with AI coding agents: Claude Code and Codex, usually several sess
 ## Rules that came from failures
 
 - **Reviews open with a verdict.** A reviewer that is asked to find problems always finds some. So I wrote down the bar (a broken core flow, data loss, a privacy leak, a billing error, a security hole, the app not starting), and a review reports only what crosses it.
+- **The pass rule is set before the test.** A change to a prompt or a model is measured against the old one, and the result goes into a log, so the same experiment is not run twice.
 - **Long runs save every result as it lands** and resume where they stopped. One run threw away 630 judged items before this rule existed.
 - **One heavy job at a time.** Sessions that share the machine announce a heavy job before they start it. Parallel test runs had crashed the machine three times.
 - **Each helper agent gets a model by difficulty:** a small one for lookups, a mid one for routine and research work, the strongest for judgment.
